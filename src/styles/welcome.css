@@ -1,0 +1,194 @@
+/* ===== Welcome Page ===== */
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background:
+    radial-gradient(circle at 25% 20%, rgba(169, 30, 34, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 78% 75%, rgba(212, 167, 44, 0.25) 0%, transparent 50%),
+    linear-gradient(135deg, #1c1c1c 0%, #2a1414 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Pattern */
+.welcome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(212, 167, 44, 0.04) 0 2px, transparent 2px 40px);
+  pointer-events: none;
+}
+
+.welcome__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 760px;
+}
+
+.welcome__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: #f1e6c8;
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.welcome__badge-icon {
+  color: var(--color-accent-secondary);
+}
+
+.welcome__title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-extrabold);
+  color: #ffffff;
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-6);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.welcome__title-accent {
+  background: linear-gradient(135deg, #e2b13c 0%, #a91e22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome__description {
+  font-size: var(--font-size-lg);
+  color: #d8cdb0;
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-10);
+}
+
+/* CTA Button */
+.welcome__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-accent-gradient);
+  color: white;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-accent), var(--shadow-lg);
+  transition: all var(--transition-normal);
+}
+
+.welcome__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(169, 30, 34, 0.45), var(--shadow-xl);
+  color: white;
+}
+
+.welcome__cta-icon {
+  transition: transform var(--transition-fast);
+}
+
+.welcome__cta:hover .welcome__cta-icon {
+  transform: translateX(4px);
+}
+
+/* Features */
+.welcome__features {
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-10);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.welcome__feature {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  text-align: center;
+  transition: all var(--transition-normal);
+}
+
+.welcome__feature:hover {
+  border-color: var(--color-accent-secondary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.welcome__feature-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(212, 167, 44, 0.18);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-secondary);
+  margin: 0 auto var(--space-4);
+}
+
+.welcome__feature-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+  margin-bottom: var(--space-2);
+}
+
+.welcome__feature-text {
+  font-size: var(--font-size-sm);
+  color: #cbbfa3;
+  line-height: var(--line-height-relaxed);
+}
+
+/* Opening quote */
+.welcome__quote {
+  font-family: var(--font-family-serif);
+  font-style: italic;
+  font-size: var(--font-size-xl);
+  color: var(--color-accent-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.welcome__quote-cite {
+  display: block;
+  font-family: var(--font-family);
+  font-style: normal;
+  font-size: var(--font-size-sm);
+  color: #cbbfa3;
+  margin-bottom: var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .welcome__title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .welcome__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome {
+    padding: var(--space-6);
+  }
+
+  .welcome__title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .welcome__description {
+    font-size: var(--font-size-base);
+  }
+}
