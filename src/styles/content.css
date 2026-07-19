@@ -287,6 +287,51 @@
   margin: 0;
 }
 
+/* ===== Hidden Note - ghi chú ẩn, gần như vô hình cho tới khi bấm ===== */
+.hidden-note {
+  display: inline;
+}
+
+.hidden-note__dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--color-border);
+  background: transparent;
+  border-radius: 50%;
+  cursor: default;
+  vertical-align: middle;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.hidden-note__dot:hover {
+  color: var(--color-accent-secondary);
+  background: var(--color-accent-light);
+  cursor: pointer;
+}
+
+.hidden-note__dot--open {
+  color: var(--color-accent-primary);
+  background: var(--color-accent-light);
+}
+
+.hidden-note__panel {
+  display: block;
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-bg-secondary);
+  border-left: 3px dashed var(--color-accent-secondary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  font-style: italic;
+}
+
 /* ===== AI Tool Grid ===== */
 .ai-tool-grid {
   display: grid;
@@ -661,8 +706,8 @@
 
 /* ===== Conclusion callback ===== */
 .conclusion-box {
-  background: var(--color-bg-dark);
-  color: #eee;
+  background: linear-gradient(135deg, #7a1418 0%, #4a0d10 100%);
+  color: #f5ece0;
   border-radius: var(--radius-xl);
   padding: var(--space-10) var(--space-8);
   text-align: center;

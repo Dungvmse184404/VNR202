@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertCircle, CheckCircle, AlertTriangle } from 'lucide-react';
+import HiddenNote from './HiddenNote';
 
 const ContentSection = ({ children }) => {
   return <section className="content-section">{children}</section>;
@@ -80,7 +81,10 @@ const LabeledList = ({ items }) => (
     {items.map((item, i) => (
       <div key={i} className="labeled-item">
         <strong>{item.label}</strong>
-        <p>{item.desc}</p>
+        <p>
+          {item.desc}
+          {item.hidden && <HiddenNote>{item.hidden}</HiddenNote>}
+        </p>
       </div>
     ))}
   </div>

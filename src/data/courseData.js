@@ -35,7 +35,7 @@ export const modules = [
   {
     id: 'module-3',
     title: 'Dòng thời gian bước ngoặt',
-    description: '8 mốc luật, nghị quyết và đại án',
+    description: '7 mốc quan trọng nhất: luật, thể chế và đại án',
     status: 'current'
   },
   {
@@ -170,11 +170,9 @@ export const moduleContents = {
         { year: '1986', tag: 'Đại hội VI', type: 'milestone', title: 'Đổi mới kinh tế bắt đầu', body: 'Chuyển từ kinh tế kế hoạch hóa tập trung sang kinh tế thị trường định hướng XHCN. Cơ chế mới mở ra cơ hội phát triển nhưng cũng tạo môi trường phát sinh dạng tham nhũng mới (xin–cho, độc quyền, đầu tư công).' },
         { year: '1996', tag: 'Đại hội VIII', type: 'milestone', title: 'Tham nhũng được xác định là nguy cơ, quốc nạn', body: 'Đảng chính thức nhận diện tham nhũng cùng các tệ nạn xã hội là một trong những nguy cơ đe dọa sự tồn vong của chế độ, đặt nền cho các văn bản luật hóa sau này.' },
         { year: '2005', tag: 'Luật số 55/2005/QH11', type: 'milestone', title: 'Luật Phòng, chống tham nhũng đầu tiên', body: 'Quốc hội ban hành khung pháp lý đầu tiên: định nghĩa tham nhũng, công khai minh bạch, kê khai tài sản, xử lý người vi phạm. Sửa đổi bổ sung năm 2007 và 2012.' },
-        { year: '2006', tag: 'Nghị quyết TW3 khóa X', type: 'milestone', title: 'Tăng cường lãnh đạo của Đảng đối với PCTN, lãng phí', body: 'Bộ Chính trị ra Quyết định 03-QĐ/TW thành lập Ban Chỉ đạo phòng, chống tham nhũng (khi đó trực thuộc Chính phủ, Thủ tướng đứng đầu).' },
         { year: '2010–2012', tag: 'Đại án', type: 'event', title: 'Vụ án Vinashin, Vinalines', body: 'Vinashin thua lỗ, thất thoát hàng chục nghìn tỷ đồng; Vinalines lỗ hơn 1.600 tỷ đồng (2009–2010). Hai vụ án phơi bày hạn chế của cơ chế chỉ đạo PCTN đặt dưới Chính phủ, thúc đẩy cải cách thể chế.' },
-        { year: '2013', tag: 'Quyết định 162-QĐ/TW', type: 'milestone', title: 'Ban Chỉ đạo PCTN chuyển về trực thuộc Bộ Chính trị', body: "Theo tinh thần Nghị quyết TW5 khóa XI (2012), Ban Chỉ đạo Trung ương về PCTN được đặt trực thuộc Bộ Chính trị, do Tổng Bí thư Nguyễn Phú Trọng làm Trưởng ban - mở đầu giai đoạn chống tham nhũng quyết liệt ('đốt lò')." },
-        { year: '2017', tag: 'Phiên họp thứ 12 Ban Chỉ đạo TW về PCTN', type: 'milestone', title: '"Lò đã nóng lên rồi thì củi tươi vào đây cũng phải cháy"', body: 'Nguyên văn phát biểu của Tổng Bí thư Nguyễn Phú Trọng ngày 31/7/2017: "Cái lò đã nóng lên rồi thì củi tươi vào đây cũng phải cháy. Củi khô, củi vừa vừa cháy trước, rồi cả lò nóng lên, tất cả các cơ quan vào cuộc, có ai đứng ngoài đâu. Và không thể đứng ngoài được." Câu nói ra đời đúng giai đoạn cao điểm xử lý vụ án PVN - Trịnh Xuân Thanh, Đinh La Thăng - và trở thành biểu tượng của cả chiến dịch "đốt lò".' },
-        { year: '2016–2018', tag: 'Đại án', type: 'event', title: 'Hàng loạt vụ án lớn: PVN, Trịnh Xuân Thanh, Đinh La Thăng, Mobifone–AVG', body: "Nhiều cán bộ cấp cao, kể cả Ủy viên Bộ Chính trị, bị kỷ luật và xử lý hình sự - thể hiện nguyên tắc 'không có vùng cấm, không có ngoại lệ'." },
+        { year: '2013', tag: 'Quyết định 162-QĐ/TW', type: 'milestone', title: 'Ban Chỉ đạo PCTN chuyển về trực thuộc Bộ Chính trị', body: "Ban Chỉ đạo PCTN vốn thành lập từ 2006 nhưng đặt dưới Chính phủ, đã bộc lộ hạn chế qua vụ Vinashin, Vinalines. Năm 2013, Ban Chỉ đạo Trung ương về PCTN được chuyển về trực thuộc Bộ Chính trị, do Tổng Bí thư Nguyễn Phú Trọng làm Trưởng ban - mở đầu giai đoạn chống tham nhũng quyết liệt ('đốt lò')." },
+        { year: '2016–2018', tag: 'Đại án', type: 'event', title: 'Hàng loạt vụ án lớn: PVN, Trịnh Xuân Thanh, Đinh La Thăng, Mobifone–AVG', body: 'Nhiều cán bộ cấp cao, kể cả Ủy viên Bộ Chính trị, bị kỷ luật và xử lý hình sự - thể hiện nguyên tắc "không có vùng cấm, không có ngoại lệ". Ngày 31/7/2017, đúng giai đoạn cao điểm này, Tổng Bí thư Nguyễn Phú Trọng phát biểu câu nói trở thành biểu tượng của cả chiến dịch: "Cái lò đã nóng lên rồi thì củi tươi vào đây cũng phải cháy. Củi khô, củi vừa vừa cháy trước, rồi cả lò nóng lên, tất cả các cơ quan vào cuộc, có ai đứng ngoài đâu. Và không thể đứng ngoài được."' },
         { year: '2018', tag: 'Luật số 36/2018/QH14', type: 'milestone', title: 'Luật Phòng, chống tham nhũng (sửa đổi toàn diện)', body: 'Gồm 10 chương, 96 điều. Mở rộng phạm vi sang khu vực ngoài nhà nước (doanh nghiệp, tổ chức), bổ sung kiểm soát xung đột lợi ích, mở rộng đối tượng kê khai tài sản, thu nhập.' }
       ]
     }
@@ -207,10 +205,18 @@ export const moduleContents = {
     content: {
       intro: 'Tham nhũng nảy sinh từ sự cộng hưởng của nhiều nguyên nhân khách quan và chủ quan, được chia thành 4 nhóm chính.',
       causes: [
-        { label: '4.1 Tư tưởng, đạo đức & công tác cán bộ (gốc rễ, chủ quan)', desc: 'Suy thoái đạo đức, chủ nghĩa cá nhân ích kỷ; "văn hóa phong bì" thời hậu bao cấp; nể nang, "chạy chức chạy quyền" hình thành các đường dây tham nhũng khép kín, bao che lẫn nhau.' },
+        {
+          label: '4.1 Tư tưởng, đạo đức & công tác cán bộ (gốc rễ, chủ quan)',
+          desc: 'Suy thoái đạo đức, chủ nghĩa cá nhân ích kỷ; "văn hóa phong bì" thời hậu bao cấp; nể nang, "chạy chức chạy quyền" hình thành các đường dây tham nhũng khép kín, bao che lẫn nhau.',
+          hidden: 'Khi bị lôi kéo vào một đường dây, mỗi mắt xích thường trải qua khuếch tán trách nhiệm (diffusion of responsibility) kết hợp vô hiệu hóa đạo đức (moral disengagement - Albert Bandura): càng nhiều người cùng tham gia, mỗi người càng thấy mình chỉ là "một phần nhỏ", lương tâm ít bị cắn rứt hơn (Celia Moore, 2008, Journal of Business Ethics). Còn người ngoài cuộc biết chuyện nhưng im lặng thường rơi vào hiệu ứng người ngoài cuộc (bystander effect - Latané & Darley, 1968): càng nhiều người biết, mỗi người càng thấy ít trách nhiệm phải lên tiếng.'
+        },
         { label: '4.2 Hạn chế trong chính sách, pháp luật', desc: 'Hệ thống pháp luật chưa đầy đủ, chồng chéo, thiếu minh bạch. Chính sách tiền lương chưa đảm bảo đời sống, kết hợp cơ chế "xin – cho", độc quyền tạo kẽ hở trục lợi.' },
         { label: '4.3 Hạn chế trong quản lý, điều hành Nhà nước', desc: 'Phân công trách nhiệm giữa tập thể và cá nhân chưa rành mạch ("cha chung không ai khóc"); can thiệp hành chính quá sâu vào kinh tế thị trường gây khan hiếm giả tạo.' },
-        { label: '4.4 Hạn chế trong phát hiện và xử lý tham nhũng', desc: 'Cơ chế bảo vệ người tố cáo chưa đủ mạnh khiến nhiều người sợ trù dập; xử lý còn nể nang, "trên nóng dưới lạnh", có xu hướng chuyển từ hình sự sang kỷ luật hành chính.' }
+        {
+          label: '4.4 Hạn chế trong phát hiện và xử lý tham nhũng',
+          desc: 'Cơ chế bảo vệ người tố cáo chưa đủ mạnh khiến nhiều người sợ trù dập; xử lý còn nể nang, "trên nóng dưới lạnh", có xu hướng chuyển từ hình sự sang kỷ luật hành chính.',
+          hidden: '"Trên nóng, dưới lạnh" - cụm từ của Tổng Bí thư Nguyễn Phú Trọng: Trung ương quyết tâm chính trị rất cao, nhưng xuống địa phương, cơ sở lại chậm chuyển biến, do quan hệ thân quen chằng chịt, giám sát tại chỗ yếu, trách nhiệm người đứng đầu chưa gắn cụ thể. Ví dụ: đại án do Ban Chỉ đạo Trung ương trực tiếp chỉ đạo (Vinashin, PVN, Trịnh Xuân Thanh...) xử lý nhanh, dứt điểm; trong khi tham nhũng vặt ở xã, huyện thường xử lý chậm, có nơi "chìm xuồng".'
+        }
       ]
     }
   },
@@ -292,7 +298,7 @@ export const moduleContents = {
       {
         icon: BookOpen,
         title: 'Công cụ AI',
-        summary: 'Claude được dùng để nghiên cứu, xác minh mốc thời gian và dựng trang.'
+        summary: 'Gemini research bài báo, NotebookLM tóm tắt tài liệu, Claude lên plan và code trang.'
       },
       {
         icon: CheckCircle,
@@ -310,8 +316,18 @@ export const moduleContents = {
         'Trang này được xây dựng với sự hỗ trợ của AI, nhằm rút ngắn thời gian tổng hợp và trình bày nội dung - nội dung học thuật vẫn dựa trên giáo trình và tài liệu chính thống.',
       tools: [
         {
+          name: 'Gemini',
+          description: 'Research và tổng hợp thông tin từ các bài báo, bài viết liên quan đến chủ đề tham nhũng và công cuộc Đổi mới.',
+          promptLink: null
+        },
+        {
+          name: 'NotebookLM',
+          description: 'Tóm tắt tài liệu (giáo trình ĐCSVN, sách của Tổng Bí thư, tài liệu giảng dạy PCTN) trước khi đưa vào nội dung raw.',
+          promptLink: null
+        },
+        {
           name: 'Claude (Anthropic) - Cowork',
-          description: 'Truy xuất nội dung raw trong Notion, tìm kiếm web để xác minh mốc thời gian/luật, viết mã React cho toàn bộ trang.',
+          description: 'Lên plan cấu trúc bài, code toàn bộ trang React, truy xuất nội dung raw trong Notion, tìm kiếm web để xác minh mốc thời gian/luật.',
           promptLink: null
         },
         {
@@ -323,13 +339,11 @@ export const moduleContents = {
       references: [
         { title: 'Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021)', link: '/documents/giao-trinh-dcsvn-2021.pdf' },
         { title: 'Kiên quyết, kiên trì đấu tranh phòng, chống tham nhũng, tiêu cực - Nguyễn Phú Trọng', link: '/documents/nguyen-phu-trong-kien-quyet-kien-tri-pctn.pdf' },
-        { title: 'Tài liệu giảng dạy về phòng, chống tham nhũng trong nhà trường', link: '/documents/tai-lieu-giang-day-pctn.pdf' },
-        { title: 'Luật số 55/2005/QH11 - Luật Phòng, chống tham nhũng', link: 'https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=29335' },
-        { title: 'Tổng kết Nghị quyết Trung ương 3 khóa X (2006) - Ban Nội chính Trung ương', link: 'https://www.noichinh.vn/tong-ket-nghi-quyet-tw-3-khoa-x/' },
-        { title: 'Quyết định 162-QĐ/TW (2013) - thành lập Ban Chỉ đạo TW về PCTN', link: 'https://tulieuvankien.dangcongsan.vn/he-thong-van-ban/van-ban-cua-dang/quyet-dinh-so-162-qdtw-ngay-01022013-ve-viec-thanh-lap-ban-chi-dao-trung-uong-ve-phong-chong-tham-nhung-200' },
         { title: 'Luật Phòng, chống tham nhũng 2018 (36/2018/QH14)', link: 'https://vi.wikipedia.org/wiki/Lu%E1%BA%ADt_Ph%C3%B2ng,_ch%E1%BB%91ng_tham_nh%C5%A9ng_2018' },
-        { title: 'Đại hội đại biểu toàn quốc lần thứ VIII (1996)', link: 'https://thitruongtaichinhtiente.vn/dau-an-cac-ky-dai-hoi-toan-quoc-cua-dang-cong-san-viet-nam-ky-viii-dai-hoi-dai-bieu-toan-quoc-lan-thu-viii-cua-dang-1996-75922.html' },
-        { title: 'Đại án Vinalines và quyết tâm chống tham nhũng của Đảng, Nhà nước', link: 'https://baochinhphu.vn/dai-an-vinalines-va-quyet-tam-chong-tham-nhung-cua-dang-nha-nuoc-102157508.htm' }
+        { title: 'Đại án Vinalines và quyết tâm chống tham nhũng của Đảng, Nhà nước', link: 'https://baochinhphu.vn/dai-an-vinalines-va-quyet-tam-chong-tham-nhung-cua-dang-nha-nuoc-102157508.htm' },
+        { title: 'Celia Moore (2008) - Moral Disengagement in Processes of Organizational Corruption, Journal of Business Ethics 80(1)', link: 'https://link.springer.com/article/10.1007/s10551-007-9447-8' },
+        { title: 'Diffusion of Responsibility (khuếch tán trách nhiệm) - Wikipedia', link: 'https://en.wikipedia.org/wiki/Diffusion_of_responsibility' },
+        { title: 'Bystander Effect (hiệu ứng người ngoài cuộc) - Wikipedia', link: 'https://en.wikipedia.org/wiki/Bystander_effect' }
       ],
       teamCommitment:
         'AI được sử dụng hoàn toàn cho mục đích hỗ trợ, tham khảo và tổng hợp dữ liệu nhằm nâng cao chất lượng nội dung học tập, không dùng để vi phạm bản quyền hoặc quyền sở hữu trí tuệ của bất kỳ bên thứ ba nào. Ba tài liệu gốc (PDF) được đặt cùng thư mục dự án để tiện đối chiếu.'
