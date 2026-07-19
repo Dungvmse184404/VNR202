@@ -2,7 +2,7 @@
 
 > Tài liệu này tóm tắt đúng trình tự nội dung đang hiển thị trên trang web (`src/data/courseData.js`), để các thành viên trong nhóm nắm được mạch trình bày trước khi thuyết trình hoặc chỉnh sửa thêm.
 
-Chủ đề: **Tham nhũng trong công cuộc Đổi mới (1975-2018)** - Chương 3, mục 3.4, môn Lịch sử Đảng Cộng sản Việt Nam (VNR202).
+Chủ đề: **Thách thức trong tiến trình xây dựng CNXH (1975-2018)** - Chương 3, mục 3.4, môn Lịch sử Đảng Cộng sản Việt Nam (VNR202).
 
 Trang mở đầu bằng câu của Hồ Chí Minh **"Tham nhũng là giặc nội xâm"** và khép lại bằng đúng câu này (callback), giữa hai đầu là 7 phần theo thứ tự sidebar.
 

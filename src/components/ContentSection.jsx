@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AlertCircle, CheckCircle, AlertTriangle } from 'lucide-react';
-import HiddenNote from './HiddenNote';
+import renderRich from '../utils/richText';
 
 const ContentSection = ({ children }) => {
   return <section className="content-section">{children}</section>;
@@ -76,19 +76,48 @@ const TwoColumn = ({ positive, negative }) => {
   );
 };
 
-const LabeledList = ({ items }) => (
-  <div className="labeled-list">
-    {items.map((item, i) => (
-      <div key={i} className="labeled-item">
-        <strong>{item.label}</strong>
-        <p>
-          {item.desc}
-          {item.hidden && <HiddenNote>{item.hidden}</HiddenNote>}
-        </p>
-      </div>
-    ))}
-  </div>
-);
+const LabeledList = ({ items }) => {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  return (
+    <div className="labeled-list">
+      {items.map((item, i) => {
+        const hasHidden = Boolean(item.hidden);
+        const isOpen = hasHidden && openIndex === i;
+        const toggle = () => setOpenIndex(isOpen ? null : i);
+
+        return (
+          <div
+            key={i}
+            className={`labeled-item ${hasHidden ? 'labeled-item--hidden-toggle' : ''}`}
+            onClick={hasHidden ? toggle : undefined}
+            role={hasHidden ? 'button' : undefined}
+            tabIndex={hasHidden ? 0 : undefined}
+            onKeyDown={
+              hasHidden
+                ? (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggle();
+                    }
+                  }
+                : undefined
+            }
+          >
+            <strong>{item.label}</strong>
+            <p>
+              {renderRich(item.desc)}
+              {hasHidden && (
+                <span className={`hidden-note__dot ${isOpen ? 'hidden-note__dot--open' : ''}`}>•</span>
+              )}
+            </p>
+            {isOpen && <span className="hidden-note__panel">{renderRich(item.hidden)}</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 export {
   ContentSection,

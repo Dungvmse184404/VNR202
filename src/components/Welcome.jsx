@@ -24,8 +24,8 @@ const Welcome = ({ onStart }) => {
 
         {/* Title */}
         <h1 className="welcome__title">
-          Tham nhũng trong{' '}
-          <span className="welcome__title-accent">công cuộc Đổi mới (1975–2018)</span>
+          Thách thức trong{' '}
+          <span className="welcome__title-accent">tiến trình xây dựng CNXH (1975–2018)</span>
         </h1>
 
         {/* Description */}

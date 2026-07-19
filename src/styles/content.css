@@ -272,7 +272,16 @@
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
-.labeled-item strong {
+.labeled-item--hidden-toggle {
+  cursor: pointer;
+}
+
+.labeled-item--hidden-toggle:focus-visible {
+  outline: 2px solid var(--color-accent-secondary);
+  outline-offset: 2px;
+}
+
+.labeled-item > strong {
   display: block;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -330,6 +339,44 @@
   color: var(--color-text-secondary);
   line-height: var(--line-height-relaxed);
   font-style: italic;
+}
+
+/* ===== Glossary term - gạch chấm, hover ra tóm tắt kiểu Wikipedia ===== */
+.glossary-term {
+  position: relative;
+  display: inline;
+  border-bottom: 1px dotted var(--color-accent-secondary);
+  cursor: help;
+  font-style: normal;
+}
+
+.glossary-term__tip {
+  position: absolute;
+  left: 50%;
+  bottom: 130%;
+  transform: translateX(-50%) translateY(4px);
+  width: 240px;
+  padding: var(--space-3);
+  background: var(--color-bg-dark, #262220);
+  color: #f5f0e6;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+  font-style: normal;
+  text-align: left;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  visibility: hidden;
+  opacity: 0;
+  z-index: 30;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  pointer-events: none;
+}
+
+.glossary-term:hover .glossary-term__tip,
+.glossary-term:focus .glossary-term__tip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* ===== AI Tool Grid ===== */

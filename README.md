@@ -1,4 +1,4 @@
-# VNR202 - Tham nhũng trong công cuộc Đổi mới (1975–2018)
+# VNR202 - Thách thức trong tiến trình xây dựng CNXH (1975–2018)
 
 Trang thuyết trình dạng React SPA (single-page app), cùng kiến trúc với dự án MLN131/ThomasPicasso: sidebar điều hướng theo "module", nội dung chuyển ngay không tải lại trang.
 
