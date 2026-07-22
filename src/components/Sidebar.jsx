@@ -110,16 +110,20 @@ const Sidebar = ({
           ))}
         </nav>
 
-        {/* Minigame teaser link */}
-        <div className="sidebar__game-link sidebar__game-link--disabled" title="Sắp ra mắt">
+        {/* Minigame link */}
+        <button
+          type="button"
+          className="sidebar__game-link"
+          onClick={() => onModuleClick('module-5')}
+        >
           <div className="sidebar__game-link-icon">
             <Gamepad2 size={20} />
           </div>
           <div className="sidebar__game-link-content">
             <div className="sidebar__game-link-title">Minigame củng cố kiến thức</div>
-            <div className="sidebar__game-link-desc">Sắp ra mắt</div>
+            <div className="sidebar__game-link-desc">Chơi ngay trong mục Tác hại</div>
           </div>
-        </div>
+        </button>
 
         {/* Progress */}
         <div className="sidebar__progress">

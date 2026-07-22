@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tham Nhũng Hay Không?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,600;0,700;0,900;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14110D; --ink-2:#1D1912;
+    --paper:#EDE6D9; --paper-dim:#B7AF9E;
+    --red:#B5382C; --red-glow:#E0523F;
+    --gold:#C9A84C; --gold-bright:#E4C773;
+    --line: rgba(237,230,217,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(181,56,44,0.16), transparent 45%),
+      radial-gradient(ellipse at 100% 110%, rgba(201,168,76,0.10), transparent 50%),
+      var(--ink);
+    color:var(--paper);
+    font-family:'Be Vietnam Pro', sans-serif;
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px; overflow:hidden;
+  }
+  .stage{ width:100%; max-width:600px; }
+
+  .eyebrow{
+    font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:16px; height:1px; background:var(--gold); }
+  h1{
+    font-family:'Noto Serif', serif; font-weight:900; font-style:italic;
+    font-size:clamp(30px, 6.4vw, 46px); line-height:1.03; margin:10px 0 6px; letter-spacing:-0.01em;
+  }
+  .subtitle{ color:var(--paper-dim); font-size:14.5px; line-height:1.6; max-width:52ch; margin:0 0 24px; }
+
+  .panel{
+    background:linear-gradient(180deg, var(--ink-2), var(--ink));
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:30px 28px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7);
+    overflow:hidden;
+  }
+  .panel::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(201,168,76,0.32), transparent 30%, transparent 70%, rgba(181,56,44,0.22)) border-box;
+    -webkit-mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none;
+  }
+
+  .hud{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .lives{ display:flex; gap:6px; }
+  .life{ width:12px; height:12px; border-radius:50%; background:var(--gold-bright); box-shadow:0 0 6px rgba(228,199,115,0.6); transition:all .3s; }
+  .life.lost{ background:transparent; border:1px solid rgba(181,56,44,0.5); box-shadow:none; }
+  .life-label{ font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--paper-dim); margin-right:8px; }
+  .score-box{ text-align:right; }
+  .score-num{ font-family:'Noto Serif', serif; font-weight:900; font-size:24px; color:var(--gold-bright); line-height:1; }
+  .score-label{ font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); }
+
+  .streak{ text-align:center; font-size:11.5px; color:var(--red-glow); font-weight:700; letter-spacing:0.06em; height:16px; margin-bottom:6px; opacity:0; transition:opacity .2s; }
+  .streak.show{ opacity:1; }
+
+  .timer-track{ height:5px; background:rgba(237,230,217,0.08); border-radius:3px; overflow:hidden; margin-bottom:22px; }
+  .timer-fill{ height:100%; width:100%; background:linear-gradient(90deg, var(--gold-bright), var(--red-glow)); }
+
+  .prompt{ text-align:center; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); margin-bottom:14px; }
+  .item-box{
+    min-height:120px; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:6px 8px; margin-bottom:22px;
+  }
+  .item-text{
+    font-family:'Noto Serif', serif; font-weight:700; font-size:clamp(17px, 4vw, 20px); line-height:1.5;
+  }
+
+  .actions{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .action-btn{
+    font-family:'Be Vietnam Pro', sans-serif; font-weight:700; font-size:14px; letter-spacing:0.02em;
+    padding:18px 10px; border-radius:2px; cursor:pointer; transition:transform .1s, filter .1s;
+    border:1px solid var(--line); background:rgba(237,230,217,0.03); color:var(--paper);
+  }
+  .action-btn:active{ transform:scale(0.97); }
+  .action-btn.catch{ border-color:var(--red); }
+  .action-btn.catch:hover{ background:rgba(181,56,44,0.12); }
+  .action-btn.release{ border-color:var(--gold); }
+  .action-btn.release:hover{ background:rgba(201,168,76,0.1); }
+  .action-btn:disabled{ opacity:0.4; cursor:default; }
+
+  .flash{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Noto Serif', serif; font-weight:900; font-style:italic; font-size:34px;
+    opacity:0; pointer-events:none; background:rgba(20,17,13,0.88); transition:opacity .12s;
+  }
+  .flash.show{ opacity:1; }
+  .flash.good{ color:var(--gold-bright); }
+  .flash.bad{ color:var(--red-glow); }
+
+  .btn{
+    font-family:'Be Vietnam Pro', sans-serif; font-weight:700; font-size:13px; letter-spacing:0.04em;
+    text-transform:uppercase; background:var(--gold); color:var(--ink); border:none;
+    padding:13px 24px; border-radius:1px; cursor:pointer; transition:background .2s, transform .15s; width:100%;
+  }
+  .btn:hover{ background:var(--gold-bright); transform:translateY(-1px); }
+
+  .center-block{ text-align:center; }
+  .end-title{ font-family:'Noto Serif', serif; font-weight:900; font-style:italic; font-size:clamp(24px,5.4vw,32px); margin:8px 0 10px; }
+  .end-desc{ color:var(--paper-dim); font-size:14.5px; line-height:1.7; max-width:48ch; margin:0 auto 22px; }
+  .stat-row{ display:flex; justify-content:center; gap:30px; margin-bottom:24px; }
+  .stat-item{ text-align:center; }
+  .stat-num{ font-family:'Noto Serif', serif; font-weight:900; font-size:26px; color:var(--paper); }
+  .stat-label{ font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); }
+
+  .footer-note{ text-align:center; margin-top:18px; font-size:11px; color:var(--paper-dim); letter-spacing:0.04em; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- START -->
+  <div id="screen-start">
+    <div class="eyebrow">Trò chơi nhận diện</div>
+    <h1>Tham Nhũng Hay Không?</h1>
+    <p class="subtitle">Từng tình huống hiện ra trong vài giây. Bạn phải quyết định ngay: đây <b>có phải</b> là hành vi tham nhũng — theo đúng 3 đặc điểm nhận diện — hay chỉ là cái bẫy trông giống vậy? Càng đúng liên tiếp, thời gian càng rút ngắn.</p>
+    <div class="panel">
+      <div class="center-block">
+        <p class="end-desc" style="text-align:center;">3 lượt sai là kết thúc. Không có thời gian để phân tích lâu — chỉ có bản năng đã được rèn qua kiến thức.</p>
+        <button class="btn" onclick="startGame()">Bắt đầu  ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="screen-game" class="hidden">
+    <div class="eyebrow">Đang chơi</div>
+    <h1 style="font-size:clamp(22px,5vw,28px)">Tham Nhũng Hay Không?</h1>
+
+    <div class="panel">
+      <div class="hud">
+        <div>
+          <span class="life-label">Mạng</span>
+          <div class="lives" id="lives" style="display:inline-flex; vertical-align:middle;"></div>
+        </div>
+        <div class="score-box">
+          <div class="score-num" id="score-num">0</div>
+          <div class="score-label">Điểm</div>
+        </div>
+      </div>
+
+      <div class="streak" id="streak">Chuỗi đúng x0</div>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+
+      <div class="prompt">Đây có phải là hành vi THAM NHŨNG không?</div>
+      <div class="item-box"><div class="item-text" id="item-text">—</div></div>
+
+      <div class="actions">
+        <button class="action-btn catch" id="btn-catch" onclick="answer('catch')">⚠ ĐÚNG, THAM NHŨNG</button>
+        <button class="action-btn release" id="btn-release" onclick="answer('release')">✕ KHÔNG PHẢI</button>
+      </div>
+
+      <div class="flash" id="flash"></div>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="screen-end" class="hidden">
+    <div class="eyebrow">Kết thúc</div>
+    <h1 style="font-size:clamp(24px,5.4vw,32px)">Báo cáo</h1>
+    <div class="panel">
+      <div class="center-block">
+        <div class="end-title" id="rank-title">—</div>
+        <div class="stat-row">
+          <div class="stat-item"><div class="stat-num" id="final-score">0</div><div class="stat-label">Điểm</div></div>
+          <div class="stat-item"><div class="stat-num" id="final-streak">0</div><div class="stat-label">Chuỗi tốt nhất</div></div>
+          <div class="stat-item"><div class="stat-num" id="final-acc">0%</div><div class="stat-label">Chính xác</div></div>
+        </div>
+        <p class="end-desc" id="rank-desc">—</p>
+        <button class="btn" onclick="startGame()">Làm lại ▸</button>
+      </div>
+    </div>
+    <div class="footer-note">"Chủ thể · Hành vi · Mục đích vụ lợi — thiếu một, chưa phải là tham nhũng."</div>
+  </div>
+
+</div>
+
+<script>
+const POOL = [
+  {t:"Trưởng phòng cấp phép xây dựng nhận phong bì để bỏ qua sai phạm hồ sơ.", c:true},
+  {t:"Cán bộ hải quan nhận tiền để thông quan lô hàng thiếu giấy tờ.", c:true},
+  {t:"Giám đốc sở dùng quyền ký duyệt để con trai trúng gói thầu công.", c:true},
+  {t:"Chủ tịch xã ăn chặn một phần tiền hỗ trợ hộ nghèo mùa lũ.", c:true},
+  {t:"Trưởng ban quản lý dự án rút bớt vật liệu công trình để chia nhau.", c:true},
+  {t:"Cán bộ tuyển dụng nhận tiền để xếp người thân vào biên chế.", c:true},
+  {t:"Thanh tra viên nhận \"quà cảm ơn\" để bỏ qua lỗi của doanh nghiệp.", c:true},
+  {t:"Lãnh đạo bệnh viện nâng khống giá thiết bị y tế để nhận hoa hồng.", c:true},
+  {t:"Cán bộ địa chính nhận tiền để hợp thức hóa đất lấn chiếm trái phép.", c:true},
+  {t:"Người có thẩm quyền cấp bằng lái xe giả để nhận tiền lót tay.", c:true},
+  {t:"Trưởng công an phường bảo kê điểm kinh doanh trái phép để nhận chung chi.", c:true},
+  {t:"Cán bộ thuế nhận phần trăm để bỏ qua hành vi trốn thuế của doanh nghiệp.", c:true},
+
+  {t:"Nhân viên kho hàng lấy trộm đồ của công ty tư nhân đem bán.", c:false},
+  {t:"Một công dân biếu cán bộ giỏ quà Tết, cán bộ từ chối và báo cáo cấp trên.", c:false},
+  {t:"Doanh nghiệp khai gian doanh thu để trốn thuế thu nhập.", c:false},
+  {t:"Cán bộ đi làm muộn thường xuyên, thái độ thờ ơ với công việc.", c:false},
+  {t:"Hai người dân tranh chấp đất đai, một bên đưa tiền để bên kia rút đơn kiện.", c:false},
+  {t:"Công ty A cạnh tranh bằng cách giảm giá sâu hơn đối thủ để thắng thầu.", c:false},
+  {t:"Cán bộ công khai đấu thầu, chọn nhà thầu giá thấp nhất đúng quy định.", c:false},
+  {t:"Một bảo vệ tư nhân nhận tiền thưởng công khai theo quy chế công ty.", c:false},
+  {t:"Cán bộ từ chối nhận phong bì, yêu cầu người dân nộp đúng lệ phí niêm yết.", c:false},
+  {t:"Giám đốc công ty tư nhân nhận người nhà vào làm trong công ty của chính mình.", c:false},
+  {t:"Người dân tự ý lấn chiếm vỉa hè để buôn bán.", c:false},
+  {t:"Cán bộ kê khai tài sản trung thực, đầy đủ theo quy định hàng năm.", c:false},
+];
+
+let state = {};
+let timeoutId = null;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startGame(){
+  state = { lives:3, score:0, streak:0, bestStreak:0, correct:0, attempts:0,
+            deck:shuffle(POOL), idx:0, locked:false };
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-end').classList.add('hidden');
+  document.getElementById('screen-game').classList.remove('hidden');
+  renderLives();
+  renderScore();
+  nextItem();
+}
+
+function renderLives(){
+  const el = document.getElementById('lives');
+  el.innerHTML = '';
+  for(let i=0;i<3;i++){
+    const d = document.createElement('div');
+    d.className = 'life' + (i < state.lives ? '' : ' lost');
+    el.appendChild(d);
+  }
+}
+
+function renderScore(){
+  document.getElementById('score-num').textContent = state.score;
+  const streakEl = document.getElementById('streak');
+  if(state.streak >= 2){
+    streakEl.textContent = `Chuỗi đúng x${state.streak}`;
+    streakEl.classList.add('show');
+  } else {
+    streakEl.classList.remove('show');
+  }
+}
+
+function currentDuration(){
+  return Math.max(1100, 3400 - state.correct*55);
+}
+
+function nextItem(){
+  if(state.idx >= state.deck.length){
+    state.deck = shuffle(POOL);
+    state.idx = 0;
+  }
+  const item = state.deck[state.idx++];
+  state.currentItem = item;
+  state.locked = false;
+
+  document.getElementById('item-text').textContent = item.t;
+  document.getElementById('btn-catch').disabled = false;
+  document.getElementById('btn-release').disabled = false;
+  document.getElementById('flash').classList.remove('show');
+
+  const fill = document.getElementById('timer-fill');
+  fill.style.transition = 'none';
+  fill.style.width = '100%';
+  void fill.offsetWidth;
+  const duration = currentDuration();
+  fill.style.transition = `width ${duration}ms linear`;
+  fill.style.width = '0%';
+
+  clearTimeout(timeoutId);
+  timeoutId = setTimeout(()=>onTimeout(), duration);
+}
+
+function onTimeout(){
+  if(state.locked) return;
+  state.locked = true;
+  document.getElementById('btn-catch').disabled = true;
+  document.getElementById('btn-release').disabled = true;
+  registerResult(false, "HẾT GIỜ!");
+}
+
+function answer(choice){
+  if(state.locked) return;
+  state.locked = true;
+  clearTimeout(timeoutId);
+  document.getElementById('btn-catch').disabled = true;
+  document.getElementById('btn-release').disabled = true;
+
+  const item = state.currentItem;
+  const correctAction = item.c ? 'catch' : 'release';
+  const isCorrect = (choice === correctAction);
+  registerResult(isCorrect, isCorrect ? "CHÍNH XÁC" : "SAI RỒI");
+}
+
+function registerResult(isCorrect, flashText){
+  state.attempts += 1;
+  const flash = document.getElementById('flash');
+  flash.textContent = flashText;
+
+  if(isCorrect){
+    state.streak += 1;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.correct += 1;
+    state.score += 10 + state.streak*2;
+    flash.className = 'flash good show';
+  } else {
+    state.lives -= 1;
+    state.streak = 0;
+    flash.className = 'flash bad show';
+  }
+  renderLives();
+  renderScore();
+
+  setTimeout(()=>{
+    if(state.lives <= 0){ return endGame(); }
+    nextItem();
+  }, 620);
+}
+
+function endGame(){
+  clearTimeout(timeoutId);
+  document.getElementById('screen-game').classList.add('hidden');
+  document.getElementById('screen-end').classList.remove('hidden');
+
+  document.getElementById('final-score').textContent = state.score;
+  document.getElementById('final-streak').textContent = state.bestStreak;
+  const acc = state.attempts ? Math.round((state.correct/state.attempts)*100) : 0;
+  document.getElementById('final-acc').textContent = acc + '%';
+
+  let title, desc;
+  if(state.score >= 300){
+    title = "Liêm";
+    desc = "Bạn phân biệt được tham nhũng và những cái bẫy trông giống nó gần như ngay lập tức. Nắm chắc 3 đặc điểm — chủ thể, hành vi, mục đích vụ lợi — chính là thứ giúp bạn không bị đánh lừa dù thời gian rất ngắn.";
+  } else if(state.score >= 140){
+    title = "Hơi liêm";
+    desc = "Phần lớn các bẫy không qua được bạn, nhưng vẫn còn vài tình huống khiến bạn lưỡng lự. Những trường hợp dễ nhầm nhất thường là hành vi tiêu cực hoặc vi phạm khác bị ngộ nhận là tham nhũng.";
+  } else {
+    title = "Cần rèn thêm";
+    desc = "Áp lực thời gian khiến ranh giới giữa tham nhũng và các hành vi na ná dễ bị nhầm lẫn. Ôn lại 3 đặc điểm nhận diện — chủ thể có chức vụ, hành vi lợi dụng quyền hạn, mục đích vụ lợi cá nhân.";
+  }
+  document.getElementById('rank-title').textContent = title;
+  document.getElementById('rank-desc').textContent = desc;
+}
+</script>
+</body>
+</html>
